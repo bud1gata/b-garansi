@@ -1282,6 +1282,13 @@ select {
   color: var(--text-muted);
 }
 
+.table-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
 /* Error & Spinner */
 .spinner-wrapper {
   display: flex;

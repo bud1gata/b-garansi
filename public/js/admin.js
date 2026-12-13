@@ -20,9 +20,12 @@
         ? '<span class="status-badge badge-green">Approved</span>'
         : '<span class="status-badge badge-yellow">Pending</span>';
 
-      const actionBtn = u.isApproved
+      const approveBtn = u.isApproved
         ? ''
         : '<button type="button" class="btn btn-primary btn-sm approve-btn" data-user-id="' + WST.escapeHtml(u._id) + '" data-username="' + WST.escapeHtml(u.username) + '">Approve</button>';
+
+      const deleteBtn =
+        '<button type="button" class="btn btn-danger-soft btn-sm delete-user-btn" data-user-id="' + WST.escapeHtml(u._id) + '" data-username="' + WST.escapeHtml(u.username) + '">Delete</button>';
 
       return (
         '<tr>' +
@@ -30,7 +33,7 @@
           '<td>' + WST.escapeHtml(u.email) + '</td>' +
           '<td>' + WST.escapeHtml(WST.formatDate(u.createdAt, 'medium')) + '</td>' +
           '<td>' + statusBadge + '</td>' +
-          '<td class="text-right">' + actionBtn + '</td>' +
+          '<td class="text-right"><div class="table-actions">' + approveBtn + deleteBtn + '</div></td>' +
         '</tr>'
       );
     }).join('');
@@ -52,6 +55,27 @@
           }
         } catch (err) {
           alert(err.message || 'Failed to approve user.');
+        }
+      });
+    });
+
+    document.querySelectorAll('.delete-user-btn').forEach(function (btn) {
+      btn.addEventListener('click', async function () {
+        const id = btn.getAttribute('data-user-id');
+        const username = btn.getAttribute('data-username');
+        if (!confirm('Are you sure you want to delete user "' + username + '" and all their assets and service logs? This cannot be undone.')) {
+          return;
+        }
+        try {
+          const res = await WST.fetchApi('/admin/users/' + id, { method: 'DELETE' });
+          if (res.success) {
+            users = users.filter(function (u) {
+              return u._id !== id;
+            });
+            renderTable();
+          }
+        } catch (err) {
+          alert(err.message || 'Failed to delete user.');
         }
       });
     });
