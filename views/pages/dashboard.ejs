@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+
+<div id="loading-spinner" class="spinner-wrapper">
+  <div class="spinner"></div>
+</div>
+
+<div id="dashboard-content" class="fade-in hidden">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">My Assets</h1>
+      <p class="page-subtitle">Manage your devices and warranty status</p>
+    </div>
+    <a href="/items/new" class="btn btn-primary w-full-mobile">
+      <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      Add New Asset
+    </a>
+  </div>
+
+  <div id="items-grid" class="items-grid">
+    <!-- Asset cards rendered by /js/dashboard.js -->
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

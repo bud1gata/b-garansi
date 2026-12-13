@@ -2,15 +2,9 @@
 /node_modules
 /.pnp
 .pnp.js
-backend/node_modules
 
 # testing
 /coverage
-
-# next.js
-/.next/
-/out/
-build
 
 # misc
 .DS_Store
@@ -24,15 +18,7 @@ yarn-error.log*
 # local env files
 .env*.local
 .env
-backend/.env
 
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-# backend uploads
-backend/uploads/*
-!backend/uploads/.gitkeep
+# uploads
+uploads/*
+!uploads/.gitkeep
