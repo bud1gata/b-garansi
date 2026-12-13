@@ -76,6 +76,7 @@ Open your browser to **[http://localhost:5000](http://localhost:5000)** (or `htt
 | **Auth** | `POST /api/auth/register` | Public | Register a new account (`admin@wst.com` auto-approved as admin) |
 | **Auth** | `POST /api/auth/login` | Public | Login and receive JWT token |
 | **Auth** | `GET /api/auth/me` | Private | Get current authenticated user |
+| **Auth** | `PUT /api/auth/change-password` | Private | Change password for current user |
 | **Items** | `GET /api/items` | Private | List all assets for current user |
 | **Items** | `POST /api/items` | Private | Create asset (multipart form with optional `receiptImage`) |
 | **Items** | `GET /api/items/:id` | Private | Get single asset with populated `services` |

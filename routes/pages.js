@@ -60,4 +60,12 @@ router.get('/admin', (req, res) => {
   });
 });
 
+router.get('/change-password', (req, res) => {
+  res.render('pages/change-password', {
+    title: 'Ubah Kata Sandi - Pelacak Garansi',
+    titleKey: 'title.changePassword',
+    pageScript: '/js/change-password.js',
+  });
+});
+
 module.exports = router;

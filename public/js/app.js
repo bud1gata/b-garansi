@@ -127,7 +127,11 @@
         adminHtml +
         '<a href="/items/new" class="nav-pill-add">' + escapeHtml(t('nav.addAsset')) + '</a>' +
         '<div class="nav-user-group">' +
-          '<span class="nav-username">' + escapeHtml(user.username) + '</span>' +
+          '<a href="/change-password" class="nav-pill-password" title="' + escapeHtml(t('nav.changePasswordTitle')) + '">' +
+            '<span>🔑</span>' +
+            '<span class="nav-username">' + escapeHtml(user.username) + '</span>' +
+            '<span class="nav-password-mobile">' + escapeHtml(t('nav.passwordShort')) + '</span>' +
+          '</a>' +
           '<button type="button" id="logout-btn" class="btn btn-danger-soft btn-sm">' + escapeHtml(t('nav.logout')) + '</button>' +
         '</div>';
 

@@ -8,6 +8,8 @@
       'brand.name': 'Pelacak Garansi',
       'nav.admin': '🛡️ Panel Admin',
       'nav.addAsset': '+ Tambah Aset',
+      'nav.changePasswordTitle': 'Ubah Kata Sandi',
+      'nav.passwordShort': 'Sandi',
       'nav.logout': 'Keluar',
       'nav.login': 'Masuk',
       'nav.signup': 'Daftar',
@@ -30,6 +32,7 @@
       'title.itemDetail': 'Detail Aset - Pelacak Garansi',
       'title.itemEdit': 'Ubah Aset - Pelacak Garansi',
       'title.admin': 'Panel Admin - Pelacak Garansi',
+      'title.changePassword': 'Ubah Kata Sandi - Pelacak Garansi',
 
       // Categories
       'cat.Laptop': 'Laptop / PC',
@@ -157,13 +160,31 @@
       'admin.approveError': 'Gagal menyetujui pengguna.',
       'admin.confirmDelete': 'Apakah Anda yakin ingin menghapus pengguna "{username}" beserta semua aset dan catatan servisnya? Tindakan ini tidak dapat dibatalkan.',
       'admin.deleteError': 'Gagal menghapus pengguna.',
-      'admin.loadError': 'Gagal mengambil daftar pengguna'
+      'admin.loadError': 'Gagal mengambil daftar pengguna',
+
+      // Change Password
+      'password.title': 'Ubah Kata Sandi',
+      'password.subtitle': 'Perbarui kata sandi akun Anda',
+      'password.subtitleFor': 'Akun: {username} ({email})',
+      'password.current': 'Kata Sandi Saat Ini',
+      'password.new': 'Kata Sandi Baru',
+      'password.newPlaceholder': 'Minimal 6 karakter',
+      'password.confirm': 'Konfirmasi Kata Sandi Baru',
+      'password.confirmPlaceholder': 'Ulangi kata sandi baru',
+      'password.submit': 'Simpan Kata Sandi',
+      'password.submitting': 'Menyimpan...',
+      'password.tooShort': 'Kata sandi baru minimal 6 karakter.',
+      'password.mismatch': 'Konfirmasi kata sandi baru tidak cocok.',
+      'password.success': 'Kata sandi berhasil diperbarui!',
+      'password.error': 'Gagal mengubah kata sandi.'
     },
     en: {
       // Brand & Nav
       'brand.name': 'Warranty Tracker',
       'nav.admin': '🛡️ Admin Panel',
       'nav.addAsset': '+ Add Asset',
+      'nav.changePasswordTitle': 'Change Password',
+      'nav.passwordShort': 'Password',
       'nav.logout': 'Logout',
       'nav.login': 'Login',
       'nav.signup': 'Sign Up',
@@ -186,6 +207,7 @@
       'title.itemDetail': 'Asset Detail - Warranty & Service Tracker',
       'title.itemEdit': 'Edit Asset - Warranty & Service Tracker',
       'title.admin': 'Admin Panel - Warranty & Service Tracker',
+      'title.changePassword': 'Change Password - Warranty & Service Tracker',
 
       // Categories
       'cat.Laptop': 'Laptop / PC',
@@ -313,7 +335,23 @@
       'admin.approveError': 'Failed to approve user.',
       'admin.confirmDelete': 'Are you sure you want to delete user "{username}" and all their assets and service logs? This cannot be undone.',
       'admin.deleteError': 'Failed to delete user.',
-      'admin.loadError': 'Failed to fetch users'
+      'admin.loadError': 'Failed to fetch users',
+
+      // Change Password
+      'password.title': 'Change Password',
+      'password.subtitle': 'Update your account password',
+      'password.subtitleFor': 'Account: {username} ({email})',
+      'password.current': 'Current Password',
+      'password.new': 'New Password',
+      'password.newPlaceholder': 'At least 6 characters',
+      'password.confirm': 'Confirm New Password',
+      'password.confirmPlaceholder': 'Re-enter new password',
+      'password.submit': 'Save Password',
+      'password.submitting': 'Saving...',
+      'password.tooShort': 'New password must be at least 6 characters.',
+      'password.mismatch': 'New password confirmation does not match.',
+      'password.success': 'Password updated successfully!',
+      'password.error': 'Failed to change password.'
     }
   };
 
