@@ -1,16 +1,17 @@
-# Warranty & Service Tracker (WST)
+# Warranty & Service Tracker (Pelacak Garansi / WST)
 
 A lightweight, unified **Express.js** web platform that empowers users to easily archive purchase receipts, automatically monitor real-time warranty expirations, and meticulously log the maintenance history of their personal assets and devices.
 
-Converted to a pure JavaScript **Express.js + EJS** stack with zero native binary dependencies (no Next.js/SWC/Rust/Tailwind oxide build step), making it ideal for **2nd Gen Intel processors (Sandy Bridge)** and low-resource servers.
+Built as a pure JavaScript **Express.js + EJS** stack with zero native binary dependencies (no Next.js/SWC/Rust/Tailwind oxide build step), making it ideal for **2nd Gen Intel processors (Sandy Bridge)** and low-resource servers.
 
 ## Features
-- **Asset Management**: Seamlessly add devices (laptops, phones, cameras, vehicles) alongside purchase dates and warranty durations.
+- **Asset Management**: Seamlessly add, edit, and delete devices (laptops, phones, cameras, audio, vehicles) alongside purchase dates and warranty durations.
 - **Smart Warranty Tracking**: Dashboard visualizes remaining warranty durations via a traffic-light color system (Green = Active, Yellow = Expiring soon, Red = Expired).
-- **Service Logging**: Keep track of every repair, what the issue was, and total cost over time.
-- **Digital Receipt Vault**: Upload photos/PDFs of your purchase receipts to a lightbox viewer so you never lose them when claiming warranties.
+- **Service Logging (IDR Default)**: Keep track of every repair, what the issue was, and total maintenance cost over time, defaulting to **IDR (`Rp`)**.
+- **Digital Receipt Vault**: Upload photos/PDFs (JPG, PNG, PDF up to 5MB) of purchase receipts and view them in a built-in lightbox viewer.
+- **Bilingual UI (Bahasa Indonesia & English)**: Defaults to **Bahasa Indonesia (`ID`)** with a live **`ID | EN`** language switcher in the navbar.
 - **Secure Authentication**: Built-in user registration and JWT-based session management (`bcryptjs`, pure JS).
-- **Admin Approval Workflow**: Admin dashboard requires manual approval for new users before they can log in.
+- **Admin User Management**: Admin panel requires manual approval for new users before they can log in, and allows admins to delete standard users (cascading cleanup of their assets, service logs, and uploaded receipts).
 
 ## Tech Stack
 - **Server & Frontend:** Node.js + Express.js + EJS + Vanilla CSS/JS
@@ -67,6 +68,28 @@ Open your browser to **[http://localhost:5000](http://localhost:5000)** (or `htt
 
 ---
 
+## API Endpoints
+
+| Group | Method & Path | Access | Description |
+| :--- | :--- | :--- | :--- |
+| **Health** | `GET /api/health` | Public | Server and MongoDB connection status |
+| **Auth** | `POST /api/auth/register` | Public | Register a new account (`admin@wst.com` auto-approved as admin) |
+| **Auth** | `POST /api/auth/login` | Public | Login and receive JWT token |
+| **Auth** | `GET /api/auth/me` | Private | Get current authenticated user |
+| **Items** | `GET /api/items` | Private | List all assets for current user |
+| **Items** | `POST /api/items` | Private | Create asset (multipart form with optional `receiptImage`) |
+| **Items** | `GET /api/items/:id` | Private | Get single asset with populated `services` |
+| **Items** | `PUT /api/items/:id` | Private | Update asset (multipart form with optional `receiptImage`) |
+| **Items** | `DELETE /api/items/:id` | Private | Delete asset and its service logs |
+| **Services** | `GET /api/items/:itemId/services` | Private | List service records for an asset |
+| **Services** | `POST /api/items/:itemId/services` | Private | Add service record (currency defaults to `IDR`) |
+| **Services** | `DELETE /api/services/:id` | Private | Delete a service record |
+| **Admin** | `GET /api/admin/users` | Admin | List all standard users |
+| **Admin** | `PUT /api/admin/users/:id/approve` | Admin | Approve a pending user |
+| **Admin** | `DELETE /api/admin/users/:id` | Admin | Delete a standard user and their assets, services, and receipts |
+
+---
+
 ## Folder Structure
 ```text
 b-garansi/
@@ -75,7 +98,7 @@ b-garansi/
 ├── models/               # Mongoose schemas (User, Item, Service)
 ├── public/
 │   ├── css/              # Custom responsive glassmorphism styles
-│   └── js/               # Vanilla browser scripts for each page
+│   └── js/               # i18n dictionary (ID/EN) & vanilla browser scripts
 ├── routes/               # Express API routers & web page routes
 ├── uploads/              # Locally hosted digital receipt images/PDFs
 ├── views/
