@@ -15,6 +15,11 @@ const ServiceSchema = new mongoose.Schema({
     required: [true, 'Please add the cost of the service (0 if free/warranty)'],
     min: 0
   },
+  currency: {
+    type: String,
+    enum: ['IDR', 'USD'],
+    default: 'IDR'
+  },
   description: {
     type: String,
     required: [true, 'Please add a description of the issue or fix'],

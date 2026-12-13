@@ -47,6 +47,7 @@ exports.addService = async (req, res) => {
       item: req.params.itemId,
       date: req.body.date,
       cost: req.body.cost,
+      currency: req.body.currency || 'IDR',
       description: req.body.description,
     });
 

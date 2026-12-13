@@ -80,7 +80,7 @@
     try {
       var res = await WST.fetchApi('/items/' + itemId + '/services', {
         method: 'POST',
-        body: JSON.stringify({ date: date, cost: cost, description: description })
+        body: JSON.stringify({ date: date, cost: cost, currency: 'IDR', description: description })
       });
 
       if (res.success) {
@@ -102,7 +102,7 @@
       return acc + Number(log.cost || 0);
     }, 0);
 
-    totalCostEl.textContent = '$' + totalCost.toLocaleString();
+    totalCostEl.textContent = WST.formatCurrency(totalCost, 'IDR');
 
     if (logs.length === 0) {
       serviceList.innerHTML =
@@ -114,7 +114,7 @@
     }
 
     serviceList.innerHTML = '<div class="service-items">' + logs.map(function (log) {
-      var costText = Number(log.cost) === 0 ? WST.t('detail.covered') : '$' + Number(log.cost).toLocaleString();
+      var costText = Number(log.cost) === 0 ? WST.t('detail.covered') : WST.formatCurrency(log.cost, log.currency || 'IDR');
       var costClass = Number(log.cost) === 0 ? 'service-cost service-covered' : 'service-cost';
       return (
         '<div class="service-row">' +

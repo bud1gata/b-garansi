@@ -104,6 +104,15 @@
     return translated === key ? category : translated;
   }
 
+  function formatCurrency(amount, currency) {
+    var cur = currency || 'IDR';
+    var num = Number(amount || 0);
+    if (cur === 'USD') {
+      return '$' + num.toLocaleString('en-US');
+    }
+    return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+  }
+
   function renderNavbar(user) {
     currentUser = user;
     var navActions = document.getElementById('nav-actions');
@@ -192,6 +201,7 @@
     getWarrantyInfo: getWarrantyInfo,
     formatDate: formatDate,
     formatCategory: formatCategory,
+    formatCurrency: formatCurrency,
     renderNavbar: renderNavbar,
     requireAuth: requireAuth
   };
