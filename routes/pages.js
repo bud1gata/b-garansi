@@ -4,35 +4,40 @@ const router = express.Router();
 
 router.get('/', (req, res) => {
   res.render('pages/dashboard', {
-    title: 'My Assets - Warranty & Service Tracker',
+    title: 'Aset Saya - Pelacak Garansi',
+    titleKey: 'title.dashboard',
     pageScript: '/js/dashboard.js',
   });
 });
 
 router.get('/login', (req, res) => {
   res.render('pages/login', {
-    title: 'Login - Warranty & Service Tracker',
+    title: 'Masuk - Pelacak Garansi',
+    titleKey: 'title.login',
     pageScript: '/js/login.js',
   });
 });
 
 router.get('/register', (req, res) => {
   res.render('pages/register', {
-    title: 'Create an Account - Warranty & Service Tracker',
+    title: 'Buat Akun - Pelacak Garansi',
+    titleKey: 'title.register',
     pageScript: '/js/register.js',
   });
 });
 
 router.get('/items/new', (req, res) => {
   res.render('pages/item-new', {
-    title: 'Add New Asset - Warranty & Service Tracker',
+    title: 'Tambah Aset Baru - Pelacak Garansi',
+    titleKey: 'title.itemNew',
     pageScript: '/js/item-new.js',
   });
 });
 
 router.get('/items/:id', (req, res) => {
   res.render('pages/item-detail', {
-    title: 'Asset Detail - Warranty & Service Tracker',
+    title: 'Detail Aset - Pelacak Garansi',
+    titleKey: 'title.itemDetail',
     itemId: req.params.id,
     pageScript: '/js/item-detail.js',
   });
@@ -40,7 +45,8 @@ router.get('/items/:id', (req, res) => {
 
 router.get('/items/:id/edit', (req, res) => {
   res.render('pages/item-edit', {
-    title: 'Edit Asset - Warranty & Service Tracker',
+    title: 'Ubah Aset - Pelacak Garansi',
+    titleKey: 'title.itemEdit',
     itemId: req.params.id,
     pageScript: '/js/item-edit.js',
   });
@@ -48,7 +54,8 @@ router.get('/items/:id/edit', (req, res) => {
 
 router.get('/admin', (req, res) => {
   res.render('pages/admin', {
-    title: 'Admin Panel - Warranty & Service Tracker',
+    title: 'Panel Admin - Pelacak Garansi',
+    titleKey: 'title.admin',
     pageScript: '/js/admin.js',
   });
 });

@@ -1,19 +1,24 @@
 (async function () {
-  const user = await WST.requireAuth();
+  var user = await WST.requireAuth();
   if (!user) return;
 
-  const form = document.getElementById('create-item-form');
-  const errorBox = document.getElementById('error-box');
-  const submitBtn = document.getElementById('submit-btn');
-  const fileInput = document.getElementById('dropzone-file');
-  const fileLabelText = document.getElementById('file-label-text');
-  const dropzoneLabel = document.getElementById('dropzone-label');
+  var form = document.getElementById('create-item-form');
+  var errorBox = document.getElementById('error-box');
+  var submitBtn = document.getElementById('submit-btn');
+  var fileInput = document.getElementById('dropzone-file');
+  var fileLabelText = document.getElementById('file-label-text');
+  var dropzoneLabel = document.getElementById('dropzone-label');
 
-  fileInput.addEventListener('change', function () {
+  function updateFileLabel() {
     if (fileInput.files && fileInput.files[0]) {
-      fileLabelText.innerHTML = '<strong>Selected:</strong> ' + WST.escapeHtml(fileInput.files[0].name);
+      fileLabelText.innerHTML = '<strong>' + WST.escapeHtml(WST.t('itemForm.selected')) + '</strong> ' + WST.escapeHtml(fileInput.files[0].name);
+    } else {
+      fileLabelText.innerHTML = WST.t('itemForm.dropzoneHtml');
     }
-  });
+  }
+
+  fileInput.addEventListener('change', updateFileLabel);
+  WST_I18N.onChange(updateFileLabel);
 
   ['dragenter', 'dragover'].forEach(function (evt) {
     dropzoneLabel.addEventListener(evt, function (e) {
@@ -32,7 +37,7 @@
   dropzoneLabel.addEventListener('drop', function (e) {
     if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
       fileInput.files = e.dataTransfer.files;
-      fileLabelText.innerHTML = '<strong>Selected:</strong> ' + WST.escapeHtml(e.dataTransfer.files[0].name);
+      updateFileLabel();
     }
   });
 
@@ -40,15 +45,15 @@
     e.preventDefault();
     errorBox.classList.add('hidden');
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Saving...';
+    submitBtn.textContent = WST.t('itemNew.submitting');
 
-    const fd = new FormData(form);
+    var fd = new FormData(form);
     if (fileInput.files.length === 0) {
       fd.delete('receiptImage');
     }
 
     try {
-      const res = await WST.fetchApi('/items', {
+      var res = await WST.fetchApi('/items', {
         method: 'POST',
         body: fd
       });
@@ -57,11 +62,11 @@
         window.location.href = '/';
       }
     } catch (err) {
-      errorBox.textContent = err.message || 'Failed to create asset.';
+      errorBox.textContent = err.message || WST.t('itemNew.error');
       errorBox.classList.remove('hidden');
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Save Asset';
+      submitBtn.textContent = WST.t('itemNew.submit');
     }
   });
 })();

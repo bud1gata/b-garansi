@@ -6,16 +6,16 @@
 
 <div id="error-state" class="error-state hidden">
   <div class="card error-card">
-    <h2>Error</h2>
-    <p id="error-message">Item not found</p>
-    <a href="/" class="btn btn-primary">Back to Dashboard</a>
+    <h2 data-i18n="common.error">Kesalahan</h2>
+    <p id="error-message" data-i18n="common.itemNotFound">Aset tidak ditemukan</p>
+    <a href="/" class="btn btn-primary" data-i18n="common.backDashboard">Kembali ke Dasbor</a>
   </div>
 </div>
 
 <div id="item-detail-content" class="detail-container fade-in hidden" data-item-id="<%= itemId %>">
   <div class="detail-topbar">
     <div class="detail-topbar-left">
-      <a href="/" class="back-link" aria-label="Back to dashboard">
+      <a href="/" class="back-link" aria-label="Kembali ke dasbor">
         <svg class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
         </svg>
@@ -23,8 +23,8 @@
       <span id="item-category" class="category-pill"></span>
     </div>
     <div class="detail-topbar-actions">
-      <a id="edit-link" href="/items/<%= itemId %>/edit" class="btn btn-ghost btn-sm">Edit</a>
-      <button id="delete-btn" type="button" class="btn btn-danger btn-sm">Delete</button>
+      <a id="edit-link" href="/items/<%= itemId %>/edit" class="btn btn-ghost btn-sm" data-i18n="detail.edit">Ubah</a>
+      <button id="delete-btn" type="button" class="btn btn-danger btn-sm" data-i18n="detail.delete">Hapus</button>
     </div>
   </div>
 
@@ -39,11 +39,11 @@
 
           <div class="detail-meta-grid">
             <div>
-              <p class="meta-label">Purchase Date</p>
+              <p class="meta-label" data-i18n="detail.purchaseDate">Tanggal Pembelian</p>
               <p id="item-purchase-date" class="meta-value"></p>
             </div>
             <div>
-              <p class="meta-label">Warranty Length</p>
+              <p class="meta-label" data-i18n="detail.warrantyLength">Durasi Garansi</p>
               <p id="item-warranty-months" class="meta-value"></p>
             </div>
           </div>
@@ -51,7 +51,7 @@
           <div class="status-box">
             <div id="status-dot" class="status-dot"></div>
             <div>
-              <p class="meta-label">Current Status</p>
+              <p class="meta-label" data-i18n="detail.currentStatus">Status Saat Ini</p>
               <p id="status-text" class="status-value"></p>
             </div>
           </div>
@@ -62,29 +62,29 @@
       <div class="card card-pad-lg">
         <div class="service-header">
           <div>
-            <h2 class="subsection-title">Service History</h2>
-            <p class="page-subtitle text-sm">Total spent: <span id="total-cost">$0</span></p>
+            <h2 class="subsection-title" data-i18n="detail.serviceHistory">Riwayat Servis</h2>
+            <p class="page-subtitle text-sm"><span data-i18n="detail.totalSpent">Total biaya:</span> <span id="total-cost">$0</span></p>
           </div>
-          <button id="toggle-service-btn" type="button" class="btn btn-primary btn-sm">+ Add Record</button>
+          <button id="toggle-service-btn" type="button" class="btn btn-primary btn-sm" data-i18n="detail.addRecord">+ Tambah Catatan</button>
         </div>
 
         <form id="service-form" class="service-form hidden">
           <div id="service-error" class="alert alert-error hidden"></div>
           <div class="form-grid-2">
             <div class="form-group">
-              <label class="form-label" for="service-date">Date of Service</label>
+              <label class="form-label" for="service-date" data-i18n="detail.serviceDate">Tanggal Servis</label>
               <input class="form-input" id="service-date" name="date" type="date" required />
             </div>
             <div class="form-group">
-              <label class="form-label" for="service-cost">Cost ($)</label>
-              <input class="form-input" id="service-cost" name="cost" type="number" min="0" placeholder="0 if covered by warranty" required />
+              <label class="form-label" for="service-cost" data-i18n="detail.serviceCost">Biaya ($)</label>
+              <input class="form-input" id="service-cost" name="cost" type="number" min="0" placeholder="0 jika ditanggung garansi" data-i18n-placeholder="detail.serviceCostPlaceholder" required />
             </div>
           </div>
           <div class="form-group">
-            <label class="form-label" for="service-desc">Description of Issue / Fix</label>
-            <input class="form-input" id="service-desc" name="description" type="text" placeholder="e.g. Broken screen replaced" required />
+            <label class="form-label" for="service-desc" data-i18n="detail.serviceDesc">Deskripsi Masalah / Perbaikan</label>
+            <input class="form-input" id="service-desc" name="description" type="text" placeholder="mis. Ganti layar pecah" data-i18n-placeholder="detail.serviceDescPlaceholder" required />
           </div>
-          <button type="submit" class="btn btn-primary btn-sm w-full">Save Service Record</button>
+          <button type="submit" class="btn btn-primary btn-sm w-full" data-i18n="detail.saveService">Simpan Catatan Servis</button>
         </form>
 
         <div id="service-list"></div>
@@ -94,13 +94,13 @@
     <!-- Digital Receipt Sidebar -->
     <div class="detail-sidebar">
       <div class="card card-pad-md">
-        <h2 class="receipt-title">Digital Receipt</h2>
+        <h2 class="receipt-title" data-i18n="detail.receiptTitle">Nota Digital</h2>
         <div id="receipt-preview" class="receipt-preview">
           <div class="receipt-empty">
             <svg class="icon-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
-            <span>No Receipt Uploaded</span>
+            <span data-i18n="detail.noReceipt">Belum Ada Nota</span>
           </div>
         </div>
       </div>
@@ -112,7 +112,7 @@
 <div id="lightbox" class="lightbox hidden">
   <div class="lightbox-dialog">
     <div class="lightbox-header">
-      <h3 id="lightbox-title" class="lightbox-title">Receipt</h3>
+      <h3 id="lightbox-title" class="lightbox-title">Nota</h3>
       <button id="lightbox-close" type="button" class="lightbox-close" aria-label="Close lightbox">
         <svg class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -121,7 +121,7 @@
     </div>
     <div class="lightbox-body" id="lightbox-body"></div>
     <div class="lightbox-footer">
-      <a id="lightbox-original" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open Original</a>
+      <a id="lightbox-original" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="detail.openOriginal">Buka Asli</a>
     </div>
   </div>
 </div>

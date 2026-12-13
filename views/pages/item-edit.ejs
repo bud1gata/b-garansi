@@ -6,22 +6,22 @@
 
 <div id="error-state" class="error-state hidden">
   <div class="card error-card">
-    <h2>Error</h2>
-    <p id="error-state-msg">Item not found</p>
-    <a href="/" class="btn btn-primary">Return to Dashboard</a>
+    <h2 data-i18n="common.error">Kesalahan</h2>
+    <p id="error-state-msg" data-i18n="common.itemNotFound">Aset tidak ditemukan</p>
+    <a href="/" class="btn btn-primary" data-i18n="common.backDashboard">Kembali ke Dasbor</a>
   </div>
 </div>
 
 <div id="edit-item-content" class="form-page-container fade-in hidden" data-item-id="<%= itemId %>">
   <div class="back-header">
-    <a href="/items/<%= itemId %>" class="back-link" aria-label="Back to item detail">
+    <a href="/items/<%= itemId %>" class="back-link" aria-label="Kembali ke detail aset">
       <svg class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
       </svg>
     </a>
     <div>
-      <h1 class="section-title">Edit Asset</h1>
-      <p id="edit-subtitle" class="page-subtitle text-sm">Update asset information</p>
+      <h1 class="section-title" data-i18n="itemEdit.title">Ubah Aset</h1>
+      <p id="edit-subtitle" class="page-subtitle text-sm" data-i18n="itemEdit.subtitleDefault">Perbarui informasi aset</p>
     </div>
   </div>
 
@@ -31,42 +31,42 @@
     <form id="edit-item-form" class="form-stack-lg">
       <div class="form-grid-2">
         <div class="form-group">
-          <label class="form-label" for="name">Item Name</label>
+          <label class="form-label" for="name" data-i18n="itemForm.name">Nama Barang</label>
           <input class="form-input" id="name" name="name" type="text" required />
         </div>
         <div class="form-group">
-          <label class="form-label" for="brand">Brand / Merk</label>
+          <label class="form-label" for="brand" data-i18n="itemForm.brand">Merek / Brand</label>
           <input class="form-input" id="brand" name="brand" type="text" required />
         </div>
       </div>
 
       <div class="form-grid-2">
         <div class="form-group">
-          <label class="form-label" for="category">Category</label>
+          <label class="form-label" for="category" data-i18n="itemForm.category">Kategori</label>
           <select class="form-input" id="category" name="category">
-            <option value="Laptop">Laptop / PC</option>
-            <option value="Smartphone">Smartphone</option>
-            <option value="Camera">Camera &amp; Lens</option>
-            <option value="Audio">Audio Equipment</option>
-            <option value="Vehicle">Vehicle</option>
-            <option value="Other">Other Electronics</option>
+            <option value="Laptop" data-i18n="cat.Laptop">Laptop / PC</option>
+            <option value="Smartphone" data-i18n="cat.Smartphone">Smartphone</option>
+            <option value="Camera" data-i18n="cat.Camera">Kamera &amp; Lensa</option>
+            <option value="Audio" data-i18n="cat.Audio">Peralatan Audio</option>
+            <option value="Vehicle" data-i18n="cat.Vehicle">Kendaraan</option>
+            <option value="Other" data-i18n="cat.Other">Elektronik Lainnya</option>
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label" for="purchaseDate">Purchase Date</label>
+          <label class="form-label" for="purchaseDate" data-i18n="itemForm.purchaseDate">Tanggal Pembelian</label>
           <input class="form-input" id="purchaseDate" name="purchaseDate" type="date" required />
         </div>
       </div>
 
       <div class="form-grid-2">
         <div class="form-group">
-          <label class="form-label" for="warrantyDurationMonths">Warranty Duration (Months)</label>
+          <label class="form-label" for="warrantyDurationMonths" data-i18n="itemForm.warrantyMonths">Durasi Garansi (Bulan)</label>
           <input class="form-input" id="warrantyDurationMonths" name="warrantyDurationMonths" type="number" min="0" required />
         </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label">Update Digital Receipt</label>
+        <label class="form-label" data-i18n="itemEdit.updateReceipt">Perbarui Nota Digital</label>
         <div class="edit-receipt-row">
           <div class="edit-receipt-thumb" id="current-receipt-thumb">
             <svg class="icon-md text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -74,15 +74,15 @@
             </svg>
           </div>
           <label class="dropzone-compact">
-            <span id="edit-file-label">Click to upload new receipt (optional)</span>
+            <span id="edit-file-label" data-i18n="itemEdit.uploadOptional">Klik untuk unggah nota baru (opsional)</span>
             <input name="receiptImage" id="edit-receipt-file" type="file" class="hidden" accept="image/png, image/jpeg, application/pdf" />
           </label>
         </div>
       </div>
 
       <div class="form-actions">
-        <a href="/items/<%= itemId %>" class="btn btn-ghost">Cancel</a>
-        <button type="submit" id="submit-btn" class="btn btn-primary">Update Asset</button>
+        <a href="/items/<%= itemId %>" class="btn btn-ghost" data-i18n="common.cancel">Batal</a>
+        <button type="submit" id="submit-btn" class="btn btn-primary" data-i18n="itemEdit.submit">Perbarui Aset</button>
       </div>
     </form>
   </div>

@@ -3,8 +3,8 @@
 <div class="auth-wrapper">
   <div class="auth-container fade-in-up">
     <div class="auth-header">
-      <h1 class="auth-title">Welcome Back</h1>
-      <p class="page-subtitle">Sign in to access your assets and warranties</p>
+      <h1 class="auth-title" data-i18n="login.title">Selamat Datang Kembali</h1>
+      <p class="page-subtitle" data-i18n="login.subtitle">Masuk untuk mengakses aset dan garansi Anda</p>
     </div>
 
     <div class="card glass-panel card-pad-lg">
@@ -12,28 +12,28 @@
 
       <form id="login-form" class="form-stack">
         <div class="form-group">
-          <label class="form-label" for="email">Email Address</label>
+          <label class="form-label" for="email" data-i18n="login.email">Alamat Email</label>
           <input class="form-input" id="email" name="email" type="email" placeholder="you@example.com" required />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="password">Password</label>
+          <label class="form-label" for="password" data-i18n="login.password">Kata Sandi</label>
           <input class="form-input" id="password" name="password" type="password" placeholder="••••••••" required />
         </div>
 
         <div class="form-row-between">
           <label class="checkbox-label">
             <input type="checkbox" id="remember" />
-            <span>Remember me</span>
+            <span data-i18n="login.remember">Ingat saya</span>
           </label>
         </div>
 
-        <button type="submit" id="submit-btn" class="btn btn-primary btn-lg w-full">Sign In</button>
+        <button type="submit" id="submit-btn" class="btn btn-primary btn-lg w-full" data-i18n="login.submit">Masuk</button>
       </form>
 
       <div class="auth-footer">
-        Don't have an account?
-        <a href="/register" class="text-link">Create an account</a>
+        <span data-i18n="login.noAccount">Belum punya akun?</span>
+        <a href="/register" class="text-link" data-i18n="login.createAccount">Buat akun</a>
       </div>
     </div>
   </div>

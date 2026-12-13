@@ -1,24 +1,24 @@
 (async function () {
   await WST.requireAuth({ redirectIfGuest: false });
 
-  const form = document.getElementById('register-form');
-  const errorBox = document.getElementById('error-box');
-  const successBox = document.getElementById('success-box');
-  const submitBtn = document.getElementById('submit-btn');
+  var form = document.getElementById('register-form');
+  var errorBox = document.getElementById('error-box');
+  var successBox = document.getElementById('success-box');
+  var submitBtn = document.getElementById('submit-btn');
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     errorBox.classList.add('hidden');
     successBox.classList.add('hidden');
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Creating Account...';
+    submitBtn.textContent = WST.t('register.submitting');
 
-    const username = document.getElementById('username').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const password = document.getElementById('password').value;
+    var username = document.getElementById('username').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var password = document.getElementById('password').value;
 
     try {
-      const res = await WST.fetchApi('/auth/register', {
+      var res = await WST.fetchApi('/auth/register', {
         method: 'POST',
         body: JSON.stringify({ username: username, email: email, password: password })
       });
@@ -28,7 +28,7 @@
           WST.setToken(res.token);
           window.location.href = '/';
         } else {
-          successBox.textContent = res.message || 'Registration successful! Your account is pending admin approval.';
+          successBox.textContent = WST.t('register.pendingSuccess');
           successBox.classList.remove('hidden');
           form.reset();
           setTimeout(function () {
@@ -37,11 +37,11 @@
         }
       }
     } catch (err) {
-      errorBox.textContent = err.message || 'Failed to register.';
+      errorBox.textContent = err.message || WST.t('register.error');
       errorBox.classList.remove('hidden');
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Create Account';
+      submitBtn.textContent = WST.t('register.submit');
     }
   });
 })();

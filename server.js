@@ -63,8 +63,8 @@ app.use((err, req, res, next) => {
     });
   }
   res.status(err.status || 500).render('pages/not-found', {
-    title: 'Error - Warranty & Service Tracker',
-    message: err.message || 'Something went wrong',
+    title: 'Kesalahan - Pelacak Garansi',
+    message: err.message || 'Terjadi kesalahan',
     pageScript: null
   });
 });
@@ -75,8 +75,8 @@ app.use((req, res) => {
     return res.status(404).json({ success: false, error: 'Route not found' });
   }
   res.status(404).render('pages/not-found', {
-    title: 'Page Not Found - Warranty & Service Tracker',
-    message: 'The page you are looking for does not exist.',
+    title: 'Halaman Tidak Ditemukan - Pelacak Garansi',
+    message: 'Halaman yang Anda cari tidak ditemukan.',
     pageScript: null
   });
 });

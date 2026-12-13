@@ -1,5 +1,15 @@
 (function () {
-  const API_URL = '/api';
+  var API_URL = '/api';
+  var currentUser = null;
+
+  function t(key, vars) {
+    return window.WST_I18N ? window.WST_I18N.t(key, vars) : key;
+  }
+
+  function getLocale() {
+    var lang = window.WST_I18N ? window.WST_I18N.getLang() : 'id';
+    return lang === 'en' ? 'en-US' : 'id-ID';
+  }
 
   function getToken() {
     return localStorage.getItem('token');
@@ -23,9 +33,9 @@
   }
 
   async function fetchApi(endpoint, options) {
-    const opts = options || {};
-    const token = getToken();
-    const headers = Object.assign({}, opts.headers || {});
+    var opts = options || {};
+    var token = getToken();
+    var headers = Object.assign({}, opts.headers || {});
 
     if (token) {
       headers['Authorization'] = 'Bearer ' + token;
@@ -35,24 +45,24 @@
       headers['Content-Type'] = 'application/json';
     }
 
-    const response = await fetch(API_URL + endpoint, Object.assign({}, opts, { headers: headers }));
-    const data = await response.json();
+    var response = await fetch(API_URL + endpoint, Object.assign({}, opts, { headers: headers }));
+    var data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || 'Something went wrong');
+      throw new Error(data.error || t('common.genericError'));
     }
 
     return data;
   }
 
   function getWarrantyInfo(purchaseDateStr, durationMonths) {
-    const purchaseDate = new Date(purchaseDateStr);
-    const expirationDate = new Date(purchaseDate);
+    var purchaseDate = new Date(purchaseDateStr);
+    var expirationDate = new Date(purchaseDate);
     expirationDate.setMonth(expirationDate.getMonth() + Number(durationMonths || 0));
 
-    const today = new Date();
-    const diffTime = expirationDate.getTime() - today.getTime();
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    var today = new Date();
+    var diffTime = expirationDate.getTime() - today.getTime();
+    var diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
     if (diffDays > 30) {
       return {
@@ -60,8 +70,8 @@
         badgeClass: 'badge-green',
         bannerClass: 'banner-green',
         dotClass: 'dot-green',
-        cardText: diffDays + ' Days Left',
-        detailText: 'Active warranty (' + diffDays + ' Days Left)'
+        cardText: t('warranty.cardActive', { days: diffDays }),
+        detailText: t('warranty.detailActive', { days: diffDays })
       };
     } else if (diffDays > 0) {
       return {
@@ -69,8 +79,8 @@
         badgeClass: 'badge-yellow',
         bannerClass: 'banner-yellow',
         dotClass: 'dot-yellow',
-        cardText: 'Exp in ' + diffDays + 'd',
-        detailText: 'Expiring soon (' + diffDays + ' Days Left)'
+        cardText: t('warranty.cardExpiring', { days: diffDays }),
+        detailText: t('warranty.detailExpiring', { days: diffDays })
       };
     }
 
@@ -79,33 +89,40 @@
       badgeClass: 'badge-red',
       bannerClass: 'banner-red',
       dotClass: 'dot-red',
-      cardText: 'Expired',
-      detailText: 'Warranty Expired'
+      cardText: t('warranty.cardExpired'),
+      detailText: t('warranty.detailExpired')
     };
   }
 
   function formatDate(dateStr, dateStyle) {
-    return new Intl.DateTimeFormat('en-US', { dateStyle: dateStyle || 'medium' }).format(new Date(dateStr));
+    return new Intl.DateTimeFormat(getLocale(), { dateStyle: dateStyle || 'medium' }).format(new Date(dateStr));
+  }
+
+  function formatCategory(category) {
+    var key = 'cat.' + category;
+    var translated = t(key);
+    return translated === key ? category : translated;
   }
 
   function renderNavbar(user) {
-    const navActions = document.getElementById('nav-actions');
+    currentUser = user;
+    var navActions = document.getElementById('nav-actions');
     if (!navActions) return;
 
     if (user) {
-      const adminHtml = user.role === 'admin'
-        ? '<a href="/admin" class="nav-pill-admin">🛡️ Admin Panel</a>'
+      var adminHtml = user.role === 'admin'
+        ? '<a href="/admin" class="nav-pill-admin">' + escapeHtml(t('nav.admin')) + '</a>'
         : '';
 
       navActions.innerHTML =
         adminHtml +
-        '<a href="/items/new" class="nav-pill-add">+ Add Asset</a>' +
+        '<a href="/items/new" class="nav-pill-add">' + escapeHtml(t('nav.addAsset')) + '</a>' +
         '<div class="nav-user-group">' +
           '<span class="nav-username">' + escapeHtml(user.username) + '</span>' +
-          '<button type="button" id="logout-btn" class="btn btn-danger-soft btn-sm">Logout</button>' +
+          '<button type="button" id="logout-btn" class="btn btn-danger-soft btn-sm">' + escapeHtml(t('nav.logout')) + '</button>' +
         '</div>';
 
-      const logoutBtn = document.getElementById('logout-btn');
+      var logoutBtn = document.getElementById('logout-btn');
       if (logoutBtn) {
         logoutBtn.addEventListener('click', function () {
           clearToken();
@@ -114,14 +131,14 @@
       }
     } else {
       navActions.innerHTML =
-        '<a href="/login" class="nav-link">Login</a>' +
-        '<a href="/register" class="btn btn-dark btn-sm">Sign Up</a>';
+        '<a href="/login" class="nav-link">' + escapeHtml(t('nav.login')) + '</a>' +
+        '<a href="/register" class="btn btn-dark btn-sm">' + escapeHtml(t('nav.signup')) + '</a>';
     }
   }
 
   async function requireAuth(options) {
-    const opts = options || {};
-    const token = getToken();
+    var opts = options || {};
+    var token = getToken();
     if (!token) {
       renderNavbar(null);
       if (opts.redirectIfGuest !== false) {
@@ -131,9 +148,9 @@
     }
 
     try {
-      const res = await fetchApi('/auth/me');
+      var res = await fetchApi('/auth/me');
       if (res.success && res.data) {
-        const user = {
+        var user = {
           id: res.data._id,
           username: res.data.username,
           email: res.data.email,
@@ -158,7 +175,15 @@
     return null;
   }
 
+  if (window.WST_I18N) {
+    window.WST_I18N.initSwitcher();
+    window.WST_I18N.onChange(function () {
+      renderNavbar(currentUser);
+    });
+  }
+
   window.WST = {
+    t: t,
     getToken: getToken,
     setToken: setToken,
     clearToken: clearToken,
@@ -166,6 +191,7 @@
     fetchApi: fetchApi,
     getWarrantyInfo: getWarrantyInfo,
     formatDate: formatDate,
+    formatCategory: formatCategory,
     renderNavbar: renderNavbar,
     requireAuth: requireAuth
   };

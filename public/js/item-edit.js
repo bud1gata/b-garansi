@@ -1,33 +1,45 @@
 (async function () {
-  const user = await WST.requireAuth();
+  var user = await WST.requireAuth();
   if (!user) return;
 
-  const spinner = document.getElementById('loading-spinner');
-  const errorState = document.getElementById('error-state');
-  const errorStateMsg = document.getElementById('error-state-msg');
-  const content = document.getElementById('edit-item-content');
-  const itemId = content.getAttribute('data-item-id');
+  var spinner = document.getElementById('loading-spinner');
+  var errorState = document.getElementById('error-state');
+  var errorStateMsg = document.getElementById('error-state-msg');
+  var content = document.getElementById('edit-item-content');
+  var itemId = content.getAttribute('data-item-id');
 
-  const form = document.getElementById('edit-item-form');
-  const errorBox = document.getElementById('error-box');
-  const submitBtn = document.getElementById('submit-btn');
-  const fileInput = document.getElementById('edit-receipt-file');
-  const fileLabel = document.getElementById('edit-file-label');
+  var form = document.getElementById('edit-item-form');
+  var errorBox = document.getElementById('error-box');
+  var submitBtn = document.getElementById('submit-btn');
+  var fileInput = document.getElementById('edit-receipt-file');
+  var fileLabel = document.getElementById('edit-file-label');
+  var loadedItemName = '';
 
-  fileInput.addEventListener('change', function () {
+  function updateFileLabel() {
     if (fileInput.files && fileInput.files[0]) {
-      fileLabel.textContent = 'Selected: ' + fileInput.files[0].name;
+      fileLabel.textContent = WST.t('itemForm.selected') + ' ' + fileInput.files[0].name;
+    } else {
+      fileLabel.textContent = WST.t('itemEdit.uploadOptional');
+    }
+  }
+
+  fileInput.addEventListener('change', updateFileLabel);
+  WST_I18N.onChange(function () {
+    updateFileLabel();
+    if (loadedItemName) {
+      document.getElementById('edit-subtitle').textContent = WST.t('itemEdit.subtitleFor', { name: loadedItemName });
     }
   });
 
   try {
-    const res = await WST.fetchApi('/items/' + itemId);
+    var res = await WST.fetchApi('/items/' + itemId);
     if (!res.success || !res.data) {
-      throw new Error('Item not found');
+      throw new Error(WST.t('common.itemNotFound'));
     }
 
-    const item = res.data;
-    document.getElementById('edit-subtitle').textContent = 'Update information for ' + item.name;
+    var item = res.data;
+    loadedItemName = item.name || '';
+    document.getElementById('edit-subtitle').textContent = WST.t('itemEdit.subtitleFor', { name: loadedItemName });
     document.getElementById('name').value = item.name || '';
     document.getElementById('brand').value = item.brand || '';
     document.getElementById('category').value = item.category || 'Other';
@@ -41,7 +53,7 @@
 
     content.classList.remove('hidden');
   } catch (err) {
-    errorStateMsg.textContent = err.message || 'Failed to load item specifics';
+    errorStateMsg.textContent = err.message || WST.t('itemEdit.loadError');
     errorState.classList.remove('hidden');
   } finally {
     spinner.classList.add('hidden');
@@ -51,15 +63,15 @@
     e.preventDefault();
     errorBox.classList.add('hidden');
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Updating...';
+    submitBtn.textContent = WST.t('itemEdit.submitting');
 
-    const fd = new FormData(form);
+    var fd = new FormData(form);
     if (fileInput.files.length === 0) {
       fd.delete('receiptImage');
     }
 
     try {
-      const res = await WST.fetchApi('/items/' + itemId, {
+      var res = await WST.fetchApi('/items/' + itemId, {
         method: 'PUT',
         body: fd
       });
@@ -68,11 +80,11 @@
         window.location.href = '/items/' + itemId;
       }
     } catch (err) {
-      errorBox.textContent = err.message || 'Failed to update asset.';
+      errorBox.textContent = err.message || WST.t('itemEdit.error');
       errorBox.classList.remove('hidden');
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Update Asset';
+      submitBtn.textContent = WST.t('itemEdit.submit');
     }
   });
 })();

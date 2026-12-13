@@ -1,18 +1,22 @@
 (async function () {
-  const user = await WST.requireAuth();
+  var user = await WST.requireAuth();
   if (!user) return;
 
-  const spinner = document.getElementById('loading-spinner');
-  const content = document.getElementById('dashboard-content');
-  const grid = document.getElementById('items-grid');
+  var spinner = document.getElementById('loading-spinner');
+  var content = document.getElementById('dashboard-content');
+  var grid = document.getElementById('items-grid');
+  var loadedItems = [];
+  var loadError = null;
 
-  try {
-    const res = await WST.fetchApi('/items');
-    const items = res.success && Array.isArray(res.data) ? res.data : [];
+  function renderGrid() {
+    if (loadError) {
+      grid.innerHTML = '<div class="alert alert-error">' + WST.escapeHtml(WST.t('dashboard.loadError', { msg: loadError })) + '</div>';
+      return;
+    }
 
-    const cardsHtml = items.map(function (item) {
-      const info = WST.getWarrantyInfo(item.purchaseDate, item.warrantyDurationMonths);
-      const formattedDate = WST.formatDate(item.purchaseDate, 'medium');
+    var cardsHtml = loadedItems.map(function (item) {
+      var info = WST.getWarrantyInfo(item.purchaseDate, item.warrantyDurationMonths);
+      var formattedDate = WST.formatDate(item.purchaseDate, 'medium');
 
       return (
         '<div class="card hover-lift item-card">' +
@@ -26,11 +30,11 @@
             '</div>' +
             '<div class="item-card-footer">' +
               '<div>' +
-                '<p class="meta-label-xs">Category</p>' +
-                '<p class="meta-val-sm">' + WST.escapeHtml(item.category) + '</p>' +
+                '<p class="meta-label-xs">' + WST.escapeHtml(WST.t('dashboard.category')) + '</p>' +
+                '<p class="meta-val-sm">' + WST.escapeHtml(WST.formatCategory(item.category)) + '</p>' +
               '</div>' +
               '<div>' +
-                '<p class="meta-label-xs">Purchased</p>' +
+                '<p class="meta-label-xs">' + WST.escapeHtml(WST.t('dashboard.purchased')) + '</p>' +
                 '<p class="meta-val-sm">' + WST.escapeHtml(formattedDate) + '</p>' +
               '</div>' +
             '</div>' +
@@ -39,21 +43,29 @@
       );
     }).join('');
 
-    const emptyAddCard =
+    var emptyAddCard =
       '<a href="/items/new" class="add-card-empty">' +
         '<div class="add-card-icon">' +
           '<svg class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
             '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />' +
           '</svg>' +
         '</div>' +
-        '<span class="text-sm"><strong>Add New Asset</strong></span>' +
+        '<span class="text-sm"><strong>' + WST.escapeHtml(WST.t('dashboard.addNew')) + '</strong></span>' +
       '</a>';
 
     grid.innerHTML = cardsHtml + emptyAddCard;
+  }
+
+  WST_I18N.onChange(renderGrid);
+
+  try {
+    var res = await WST.fetchApi('/items');
+    loadedItems = res.success && Array.isArray(res.data) ? res.data : [];
   } catch (err) {
     console.error('Failed to fetch items', err);
-    grid.innerHTML = '<div class="alert alert-error">Failed to load assets: ' + WST.escapeHtml(err.message) + '</div>';
+    loadError = err.message;
   } finally {
+    renderGrid();
     spinner.classList.add('hidden');
     content.classList.remove('hidden');
   }

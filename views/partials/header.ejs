@@ -1,20 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><%= title %></title>
-  <meta name="description" content="Track your personal assets, warranties, and service logs" />
+  <meta name="description" content="Catat dan pantau garansi perangkat serta riwayat servis Anda" />
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
-<body>
+<body data-title-key="<%= typeof titleKey !== 'undefined' && titleKey ? titleKey : '' %>">
   <nav class="navbar glass-panel">
     <div class="container navbar-inner">
-      <a href="/" class="brand-logo">Warranty Tracker</a>
-      <div class="nav-actions" id="nav-actions">
-        <!-- Populated dynamically by /js/app.js -->
-        <a href="/login" class="nav-link">Login</a>
-        <a href="/register" class="btn btn-dark btn-sm">Sign Up</a>
+      <a href="/" class="brand-logo" data-i18n="brand.name">Pelacak Garansi</a>
+      <div class="navbar-right">
+        <div class="lang-switcher" role="group" aria-label="Pilih Bahasa / Select Language">
+          <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <div class="nav-actions" id="nav-actions">
+          <!-- Populated dynamically by /js/app.js -->
+          <a href="/login" class="nav-link" data-i18n="nav.login">Masuk</a>
+          <a href="/register" class="btn btn-dark btn-sm" data-i18n="nav.signup">Daftar</a>
+        </div>
       </div>
     </div>
   </nav>

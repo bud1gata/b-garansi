@@ -3,8 +3,8 @@
 <div class="auth-wrapper">
   <div class="auth-container fade-in-up">
     <div class="auth-header">
-      <h1 class="auth-title">Create an Account</h1>
-      <p class="page-subtitle">Start tracking your warranties and service logs</p>
+      <h1 class="auth-title" data-i18n="register.title">Buat Akun</h1>
+      <p class="page-subtitle" data-i18n="register.subtitle">Mulai catat garansi dan riwayat servis Anda</p>
     </div>
 
     <div class="card glass-panel card-pad-lg">
@@ -13,26 +13,26 @@
 
       <form id="register-form" class="form-stack">
         <div class="form-group">
-          <label class="form-label" for="username">Username</label>
+          <label class="form-label" for="username" data-i18n="register.username">Nama Pengguna</label>
           <input class="form-input" id="username" name="username" type="text" placeholder="johndoe" required />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="email">Email Address</label>
+          <label class="form-label" for="email" data-i18n="register.email">Alamat Email</label>
           <input class="form-input" id="email" name="email" type="email" placeholder="you@example.com" required />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="password">Password</label>
-          <input class="form-input" id="password" name="password" type="password" minlength="6" placeholder="Create a strong password (min. 6 chars)" required />
+          <label class="form-label" for="password" data-i18n="register.password">Kata Sandi</label>
+          <input class="form-input" id="password" name="password" type="password" minlength="6" placeholder="Buat kata sandi yang kuat (min. 6 karakter)" data-i18n-placeholder="register.passwordPlaceholder" required />
         </div>
 
-        <button type="submit" id="submit-btn" class="btn btn-primary btn-lg w-full">Create Account</button>
+        <button type="submit" id="submit-btn" class="btn btn-primary btn-lg w-full" data-i18n="register.submit">Buat Akun</button>
       </form>
 
       <div class="auth-footer">
-        Already have an account?
-        <a href="/login" class="text-link">Sign in instead</a>
+        <span data-i18n="register.hasAccount">Sudah punya akun?</span>
+        <a href="/login" class="text-link" data-i18n="register.signInLink">Masuk di sini</a>
       </div>
     </div>
   </div>
